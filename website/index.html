@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ── Primary Meta ── -->
+  <title>π Pi-Mathematics CBC Academy — Uganda's Premier Maths Platform</title>
+  <meta name="description" content="O-Level & A-Level mathematics platform built for Uganda's NCDC curriculum. Powered by Aluga 2.0 AI tutor. Download on Android or access on any browser.">
+  <meta name="keywords" content="Uganda mathematics, CBC academy, O-Level maths, A-Level maths, NCDC syllabus, UCE, UACE, Aluga AI tutor, Pi-Mathematics">
+  <meta name="author" content="Pi-Mathematics CBC Academy">
+  <meta name="theme-color" content="#0a5c3a">
+
+  <!-- ── Open Graph (WhatsApp / Facebook previews) ── -->
+  <meta property="og:title" content="π Pi-Mathematics CBC Academy">
+  <meta property="og:description" content="Uganda's premier CBC mathematics platform. S1–S6 coverage, Aluga 2.0 AI, class discussions, offline study.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pi-mathematics.ac.ug">
+  <meta property="og:image" content="assets/og-image.svg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_UG">
+
+  <!-- ── Twitter Card ── -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="π Pi-Mathematics CBC Academy — Uganda">
+  <meta name="twitter:description" content="O-Level & A-Level maths. NCDC syllabus. Aluga 2.0 AI tutor. Download on Android.">
+  <meta name="twitter:image" content="assets/og-image.svg">
+
+  <!-- ── Favicon & App Icons ── -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.svg">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icon-16.svg">
+  <link rel="apple-touch-icon" href="assets/icon-180.svg">
+  <link rel="manifest" href="assets/manifest.json">
+
+  <!-- ── Fonts ── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- ── Stylesheet ── -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════ NAVIGATION ══ -->
+  <nav id="navbar">
+    <a class="nav-brand" href="#">
+      <img src="assets/logo.svg" alt="π Pi-Mathematics logo" class="nav-logo-img" width="36" height="36">
+      <span class="nav-name">Pi-Mathematics <span>CBC Academy</span></span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="#features">Features</a>
+      <a class="nav-link" href="#aluga">Aluga 2.0</a>
+      <a class="nav-link" href="#syllabus">Syllabus</a>
+      <a class="nav-link" href="#pricing">Pricing</a>
+      <a class="nav-link" href="#download">Download</a>
+      <a class="nav-cta" href="#pricing">Start Free →</a>
+    </div>
+    <button class="nav-hamburger" id="hamburgerBtn" aria-label="Open menu">☰</button>
+  </nav>
+
+  <!-- Mobile nav drawer -->
+  <div id="mobile-overlay"></div>
+  <div id="mobile-nav">
+    <button class="mob-close" id="mobCloseBtn">✕</button>
+    <a class="mob-link" href="#features">Features</a>
+    <a class="mob-link" href="#aluga">Aluga 2.0 AI</a>
+    <a class="mob-link" href="#syllabus">Syllabus</a>
+    <a class="mob-link" href="#pricing">Pricing</a>
+    <a class="mob-link" href="#download">Download App</a>
+    <a class="mob-cta" href="#pricing">Start 7-Day Free Trial</a>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════ HERO ══ -->
+  <section id="hero">
+    <div class="hero-bg-symbols" aria-hidden="true">
+      <span class="math-sym" style="top:8%;left:5%">∫</span>
+      <span class="math-sym" style="top:15%;right:20%;font-size:80px">∑</span>
+      <span class="math-sym" style="bottom:15%;left:15%;font-size:100px">π</span>
+      <span class="math-sym" style="bottom:20%;right:8%;font-size:90px">√</span>
+      <span class="math-sym" style="top:50%;left:40%;font-size:60px">∂</span>
+    </div>
+
+    <div class="container">
+      <div class="hero-eyebrow">🇺🇬 Built for Uganda CBC · NCDC Aligned</div>
+      <h1 class="hero-title">
+        Master Mathematics.
+        <span class="accent italic">The Uganda Way.</span>
+      </h1>
+      <p class="hero-sub">
+        O-Level &amp; A-Level maths platform for Ugandan students. Powered by
+        <strong>Aluga 2.0 AI</strong> — your personal tutor that teaches exactly
+        like your teacher. Available on Android &amp; any browser.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-hero-primary" href="#download">
+          <span>📱</span> Download Free App
+        </a>
+        <a class="btn-hero-secondary" href="#pricing">
+          <span>🆓</span> Start 7-Day Trial
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">S1–S6</div>
+          <div class="label">Full Coverage</div>
+        </div>
+        <div class="hero-divider" aria-hidden="true"></div>
+        <div class="hero-stat">
+          <div class="num">27+</div>
+          <div class="label">NCDC Topics</div>
+        </div>
+        <div class="hero-divider" aria-hidden="true"></div>
+        <div class="hero-stat">
+          <div class="num">46h</div>
+          <div class="label">Offline Study</div>
+        </div>
+        <div class="hero-divider" aria-hidden="true"></div>
+        <div class="hero-stat">
+          <div class="num">120</div>
+          <div class="label">Max per Class</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decorative phone mockup -->
+    <div class="hero-phone" aria-hidden="true">
+      <div class="phone-frame">
+        <div class="phone-top">
+          <div class="phone-notch"></div>
+        </div>
+        <div class="phone-screen-ui">
+          <div class="psu-header">
+            <div class="psu-logo">π</div>
+            <div>
+              <div class="psu-text">Pi-Mathematics</div>
+              <div class="psu-sub">CBC Academy</div>
+            </div>
+          </div>
+          <div class="psu-card">
+            <div class="psu-card-label">S5 Principal — T1</div>
+            <div class="psu-card-title">Trigonometry · 25 periods</div>
+          </div>
+          <div class="psu-card">
+            <div class="psu-card-label">Differentiation 1</div>
+            <div class="psu-card-title">▶ 5 videos · 📄 4 notes</div>
+          </div>
+          <div class="psu-chat">Aluga 2.0: Step 1: Let u = sin(3x)<br>dy/dx = 3sin(6x) ✓</div>
+          <div class="psu-card psu-card-green">
+            <div class="psu-card-label">Discussion · S5P</div>
+            <div class="psu-card-title">💬 3 new replies in Trig thread</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════ MARQUEE BAND ══ -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item"><span class="dot"></span>NCDC Syllabus Aligned</span>
+      <span class="marquee-item"><span class="dot"></span>UCE &amp; UACE Preparation</span>
+      <span class="marquee-item"><span class="dot"></span>Aluga 2.0 AI Tutor</span>
+      <span class="marquee-item"><span class="dot"></span>Class Discussion Zones</span>
+      <span class="marquee-item"><span class="dot"></span>Photo Problem Upload</span>
+      <span class="marquee-item"><span class="dot"></span>46-Hour Offline Study</span>
+      <span class="marquee-item"><span class="dot"></span>MTN &amp; Airtel MoMo Payments</span>
+      <span class="marquee-item"><span class="dot"></span>Android App + Web Browser</span>
+      <span class="marquee-item"><span class="dot"></span>Auto Year Promotion</span>
+      <span class="marquee-item"><span class="dot"></span>Principal · Applied · Subsidiary</span>
+      <!-- Duplicate for seamless infinite scroll -->
+      <span class="marquee-item"><span class="dot"></span>NCDC Syllabus Aligned</span>
+      <span class="marquee-item"><span class="dot"></span>UCE &amp; UACE Preparation</span>
+      <span class="marquee-item"><span class="dot"></span>Aluga 2.0 AI Tutor</span>
+      <span class="marquee-item"><span class="dot"></span>Class Discussion Zones</span>
+      <span class="marquee-item"><span class="dot"></span>Photo Problem Upload</span>
+      <span class="marquee-item"><span class="dot"></span>46-Hour Offline Study</span>
+      <span class="marquee-item"><span class="dot"></span>MTN &amp; Airtel MoMo Payments</span>
+      <span class="marquee-item"><span class="dot"></span>Android App + Web Browser</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ FEATURES ══ -->
+  <section id="features" class="section">
+    <div class="container">
+      <div class="features-header center" data-reveal>
+        <span class="section-label">Everything you need</span>
+        <h2 class="section-title" style="color:#fff">One platform.<br>Every maths topic.</h2>
+        <p class="section-sub" style="color:rgba(255,255,255,.5);margin:0 auto">
+          Built from the ground up for Uganda CBC — not adapted from a foreign curriculum.
+        </p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card" data-reveal data-reveal-delay="1">
+          <div class="fc-icon fc-icon-g">✨</div>
+          <div class="fc-title">Aluga 2.0 AI Tutor</div>
+          <div class="fc-desc">Upload a photo of any handwritten problem. Aluga reads it, shows complete step-by-step working following UNEB method, and verifies the answer.</div>
+          <span class="fc-badge">📷 Photo upload supported</span>
+        </div>
+        <div class="feature-card" data-reveal data-reveal-delay="2">
+          <div class="fc-icon fc-icon-a">💬</div>
+          <div class="fc-title">Class Discussion Zones</div>
+          <div class="fc-desc">Each class group has its own discussion zone — max 120 students. Post questions, share photo solutions. Aluga automatically supplements every reply.</div>
+          <span class="fc-badge">Max 120 per group</span>
+        </div>
+        <div class="feature-card" data-reveal data-reveal-delay="3">
+          <div class="fc-icon fc-icon-b">🎬</div>
+          <div class="fc-title">Video Lessons</div>
+          <div class="fc-desc">Concept-focused videos up to 30 minutes. Organised term-by-term, aligned to NCDC period allocations. Works on any phone — even 3G.</div>
+          <span class="fc-badge">Max 30 min · Term-by-term</span>
+        </div>
+        <div class="feature-card" data-reveal data-reveal-delay="1">
+          <div class="fc-icon fc-icon-g">📶</div>
+          <div class="fc-title">46-Hour Offline Mode</div>
+          <div class="fc-desc">Download notes, videos, and resources to study for 46 hours without internet. Ideal for areas with limited connectivity in Uganda.</div>
+          <span class="fc-badge">46h per download session</span>
+        </div>
+        <div class="feature-card" data-reveal data-reveal-delay="2">
+          <div class="fc-icon fc-icon-a">⬆</div>
+          <div class="fc-title">Auto-Promotion</div>
+          <div class="fc-desc">One-click year transition. All class groups, syllabus context, discussion zones, and Aluga's knowledge base update automatically at end of year.</div>
+          <span class="fc-badge">One-click year change</span>
+        </div>
+        <div class="feature-card" data-reveal data-reveal-delay="3">
+          <div class="fc-icon fc-icon-b">📝</div>
+          <div class="fc-title">Assessments &amp; Tracking</div>
+          <div class="fc-desc">Teacher-built question papers, auto-graded assignments, topic-by-topic progress tracking across all terms and classes.</div>
+          <span class="fc-badge">NCDC-aligned question builder</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ ALUGA 2.0 ══ -->
+  <section id="aluga" class="section">
+    <div class="container">
+      <div class="aluga-split">
+        <div class="aluga-text" data-reveal>
+          <span class="section-label">Aluga 2.0 AI</span>
+          <h2 class="section-title">Your teacher's methods,<br><em>in AI form.</em></h2>
+          <p class="section-sub" style="margin-bottom:32px">
+            Aluga 2.0 isn't a generic AI. It's trained on your teacher's exact methods,
+            NCDC topic numbers, UNEB marking conventions, and Ugandan exam context.
+          </p>
+          <div class="capabilities-list">
+            <div class="aluga-capability">
+              <div class="ac-icon">📷</div>
+              <div>
+                <div class="ac-title">Photo of any handwritten problem</div>
+                <div class="ac-desc">Snap a photo of your exercise book, textbook, or exam paper. Aluga reads the problem and solves it step by step.</div>
+              </div>
+            </div>
+            <div class="aluga-capability">
+              <div class="ac-icon">📋</div>
+              <div>
+                <div class="ac-title">Always shows method — never just answers</div>
+                <div class="ac-desc">UNEB awards marks for method. Aluga always shows all working, as per Ugandan marking schemes.</div>
+              </div>
+            </div>
+            <div class="aluga-capability">
+              <div class="ac-icon">🧠</div>
+              <div>
+                <div class="ac-title">RAG — learns from your teacher's notes</div>
+                <div class="ac-desc">When the teacher uploads notes and approves discussion Q&amp;A, Aluga's knowledge base updates automatically.</div>
+              </div>
+            </div>
+            <div class="aluga-capability">
+              <div class="ac-icon">💬</div>
+              <div>
+                <div class="ac-title">Monitors all class discussions</div>
+                <div class="ac-desc">Every time a student posts or replies in a class discussion, Aluga adds a mathematical insight or correction automatically.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live chat demo -->
+        <div data-reveal data-reveal-delay="2">
+          <div class="chat-demo">
+            <div class="cd-header">
+              <div class="cd-avatar">π</div>
+              <div>
+                <div class="cd-name">Aluga 2.0</div>
+                <div class="cd-status">Pi-Mathematics AI Tutor</div>
+              </div>
+            </div>
+            <div class="cd-body">
+              <div class="cd-img-chip">📷 Photo attached — Differentiation problem</div>
+              <div class="cd-user">Differentiate y = sin²(3x) and verify your answer.</div>
+              <div class="cd-ai">Topic 10.3 — Composite Functions (Differentiation 1)
+
+Step 1: Let u = sin(3x), so y = u²
+
+Step 2: By Chain Rule:
+  dy/dx = (dy/du) × (du/dx)
+  dy/du = 2u = 2sin(3x)
+  du/dx = 3cos(3x)
+
+Step 3: dy/dx = 2sin(3x) · 3cos(3x)
+             = 6sin(3x)cos(3x)
+
+Step 4: Using double-angle identity:
+  sin(6x) = 2sin(3x)cos(3x)
+  ∴ dy/dx = 3sin(6x)  ✓
+
+Verify: At x=0, dy/dx = 3sin(0) = 0 ✓</div>
+              <div class="cd-user">Thank you! Now I understand the chain rule.</div>
+              <div class="cd-ai">Excellent! Always identify the inner function u first. Tukomereze! 🎓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ DOWNLOAD ══ -->
+  <section id="download" class="section">
+    <div class="container">
+      <div class="download-grid">
+        <div class="download-text" data-reveal>
+          <span class="section-label">Get the App</span>
+          <h2 class="section-title">One app.<br>Every device.</h2>
+          <p class="section-sub">
+            Download the Pi-Mathematics Android app from Google Play Store. Or access
+            the full platform on any browser — phone, tablet, or PC — no installation needed.
+          </p>
+          <div class="store-buttons">
+            <a class="store-btn primary" href="#" id="playStoreBtn">
+              <img src="assets/icon-playstore.svg" alt="Google Play" class="store-btn-icon" width="28" height="28">
+              <div class="store-btn-text">
+                <div class="pre">Get it on</div>
+                <div class="main">Google Play Store</div>
+              </div>
+            </a>
+            <a class="store-btn secondary" href="#pricing">
+              <span class="store-btn-icon">🌐</span>
+              <div class="store-btn-text">
+                <div class="pre">Access on</div>
+                <div class="main">Any Web Browser</div>
+              </div>
+            </a>
+          </div>
+          <ul class="download-checklist">
+            <li>Android 8.0+</li>
+            <li>Works on 3G/4G</li>
+            <li>46h offline mode</li>
+            <li>Free to download</li>
+          </ul>
+        </div>
+
+        <div data-reveal data-reveal-delay="2">
+          <div class="device-grid">
+            <div class="device-card">
+              <div class="dc-icon">📱</div>
+              <div class="dc-title">Android App</div>
+              <div class="dc-sub">Google Play Store<br>Android 8.0+</div>
+            </div>
+            <div class="device-card">
+              <div class="dc-icon">💻</div>
+              <div class="dc-title">Desktop Browser</div>
+              <div class="dc-sub">Chrome, Firefox,<br>Edge, Safari</div>
+            </div>
+            <div class="device-card">
+              <div class="dc-icon">📲</div>
+              <div class="dc-title">Mobile Browser</div>
+              <div class="dc-sub">Any smartphone<br>browser</div>
+            </div>
+            <div class="device-card">
+              <div class="dc-icon">🖥</div>
+              <div class="dc-title">School Lab</div>
+              <div class="dc-sub">Full browser<br>web version</div>
+            </div>
+          </div>
+          <div class="app-specs">
+            <div class="spec-title">App requirements</div>
+            <div class="spec-row"><span>Minimum Android</span><span class="mono">8.0 (Oreo)</span></div>
+            <div class="spec-row"><span>App size</span><span class="mono">~12 MB</span></div>
+            <div class="spec-row"><span>Internet required</span><span class="mono">Initial load only</span></div>
+            <div class="spec-row spec-row-green"><span>Offline study</span><span class="mono">46 hours ✓</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ SYLLABUS ══ -->
+  <section id="syllabus" class="section">
+    <div class="container">
+      <div class="center" data-reveal style="margin-bottom:48px">
+        <span class="section-label" style="color:var(--g2)">NCDC Curriculum</span>
+        <h2 class="section-title" style="color:#fff">Every topic.<br>Every term.</h2>
+        <p class="section-sub" style="color:rgba(255,255,255,.5);margin:0 auto">
+          S1 through S6. Principal, Applied, and Subsidiary Mathematics.
+          Exact NCDC period allocations.
+        </p>
+      </div>
+      <div class="syllabus-tabs" data-reveal>
+        <button class="syl-tab active" data-syl="s5t1">S5 Term 1</button>
+        <button class="syl-tab" data-syl="s5t2">S5 Term 2</button>
+        <button class="syl-tab" data-syl="s5t3">S5 Term 3</button>
+        <button class="syl-tab" data-syl="s6">S6 Topics</button>
+        <button class="syl-tab" data-syl="ol">O-Level</button>
+      </div>
+      <div id="syl-grid" class="syllabus-grid" data-reveal data-reveal-delay="2"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ HOW IT WORKS ══ -->
+  <section id="how" class="section">
+    <div class="container">
+      <div class="center" data-reveal style="margin-bottom:0">
+        <span class="section-label">How it works</span>
+        <h2 class="section-title">From sign-up to acing UCE/UACE</h2>
+        <p class="section-sub" style="margin:0 auto">Takes under 3 minutes to get started.</p>
+      </div>
+      <div class="steps-row">
+        <div class="step" data-reveal data-reveal-delay="1">
+          <div class="step-num">1</div>
+          <div class="step-title">Create your account</div>
+          <div class="step-desc">Select O-Level or A-Level, choose your class (S1–S6), and pick your maths subject. 7-day free trial — no payment needed.</div>
+        </div>
+        <div class="step" data-reveal data-reveal-delay="2">
+          <div class="step-num">2</div>
+          <div class="step-title">Browse your syllabus</div>
+          <div class="step-desc">Every NCDC topic is organised by term with videos, notes, and worked examples. Save topics offline for 46 hours.</div>
+        </div>
+        <div class="step" data-reveal data-reveal-delay="3">
+          <div class="step-num">3</div>
+          <div class="step-title">Ask Aluga 2.0</div>
+          <div class="step-desc">Type any maths question or upload a photo of a problem. Get complete step-by-step working in seconds.</div>
+        </div>
+        <div class="step" data-reveal data-reveal-delay="4">
+          <div class="step-num">4</div>
+          <div class="step-title">Discuss with classmates</div>
+          <div class="step-desc">Post questions to your class group. Aluga automatically monitors all discussions and adds corrections.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ PRICING ══ -->
+  <section id="pricing" class="section">
+    <div class="container">
+      <div class="center" data-reveal style="margin-bottom:0">
+        <span class="section-label">Pricing</span>
+        <h2 class="section-title">Simple, affordable plans</h2>
+        <p class="section-sub" style="margin:0 auto">
+          Start free for 7 days. Then choose weekly or monthly.
+          Pay via MTN Mobile Money or Airtel Money.
+        </p>
+      </div>
+      <div class="pricing-grid">
+        <div class="plan-card plan-guest" data-reveal data-reveal-delay="1">
+          <div class="plan-name">Guest Preview</div>
+          <div class="plan-price">0 <sub>UGX</sub></div>
+          <div class="plan-period">48-hour access</div>
+          <div class="plan-saving">No account required</div>
+          <ul class="plan-features">
+            <li>Browse all syllabus topics</li>
+            <li>View content (read-only)</li>
+            <li>5 Aluga 2.0 AI questions</li>
+            <li class="locked">Offline downloads</li>
+            <li class="locked">Class discussions</li>
+            <li class="locked">Assignments</li>
+          </ul>
+          <button class="btn-plan btn-plan-ghost" onclick="alert('Opening guest access...')">Browse as Guest</button>
+        </div>
+        <div class="plan-card" data-reveal data-reveal-delay="2">
+          <div class="plan-name">Weekly</div>
+          <div class="plan-price">8,000 <sub>UGX</sub></div>
+          <div class="plan-period">per week</div>
+          <div class="plan-saving">Flexible access</div>
+          <ul class="plan-features">
+            <li>All videos &amp; notes</li>
+            <li>200 Aluga 2.0 questions</li>
+            <li>Offline downloads (46h)</li>
+            <li>Class discussions</li>
+            <li>Assignments &amp; tests</li>
+            <li class="locked">Unlimited AI</li>
+          </ul>
+          <button class="btn-plan btn-plan-outline" onclick="alert('MTN / Airtel MoMo — coming soon!')">Get Weekly</button>
+        </div>
+        <div class="plan-card plan-featured" data-reveal data-reveal-delay="3">
+          <div class="plan-badge">Best Value</div>
+          <div class="plan-name">Monthly</div>
+          <div class="plan-price">40,000 <sub>UGX</sub></div>
+          <div class="plan-period">per month</div>
+          <div class="plan-saving">Save 29% vs weekly</div>
+          <ul class="plan-features">
+            <li>Everything unlocked</li>
+            <li>Unlimited Aluga 2.0 AI</li>
+            <li>Offline downloads (46h)</li>
+            <li>Class discussions</li>
+            <li>Progress tracking</li>
+            <li>Priority support</li>
+          </ul>
+          <button class="btn-plan btn-plan-primary" onclick="alert('MTN / Airtel MoMo — coming soon!')">Get Monthly</button>
+        </div>
+        <div class="plan-card plan-trial" data-reveal data-reveal-delay="4">
+          <div class="plan-name">Free Trial</div>
+          <div class="plan-price">0 <sub>UGX</sub></div>
+          <div class="plan-period">First 7 days</div>
+          <div class="plan-saving plan-saving-green">Full access — no card needed</div>
+          <ul class="plan-features">
+            <li>Everything in Monthly</li>
+            <li>Unlimited Aluga 2.0 AI</li>
+            <li>Offline downloads</li>
+            <li>All class discussions</li>
+            <li>Full progress tracking</li>
+            <li>Auto-converts to plan</li>
+          </ul>
+          <button class="btn-plan btn-plan-primary" onclick="alert('Full system launching soon!')">Start Free Trial</button>
+        </div>
+      </div>
+      <p class="pricing-note">
+        Payment via <strong>MTN Mobile Money</strong> &amp; <strong>Airtel Money</strong>
+        · Instant activation · Cancel anytime
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ TESTIMONIALS ══ -->
+  <section id="testimonials" class="section">
+    <div class="container">
+      <div class="center" data-reveal style="margin-bottom:0">
+        <span class="section-label" style="color:var(--g2)">Student voices</span>
+        <h2 class="section-title" style="color:#fff">What learners say</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card" data-reveal data-reveal-delay="1">
+          <div class="stars">★★★★★</div>
+          <blockquote class="testi-quote">"Aluga 2.0 explained integration by parts better than any textbook I've ever read. It showed me exactly how my teacher would do it — step by step. I went from 55% to 78% in one term."</blockquote>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:var(--g2)">AK</div>
+            <div>
+              <div class="testi-name">Aisha Kato</div>
+              <div class="testi-role">S5 Principal Maths · Kampala</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card" data-reveal data-reveal-delay="2">
+          <div class="stars">★★★★★</div>
+          <blockquote class="testi-quote">"I uploaded a photo of a trigonometry problem I was stuck on and Aluga solved it in seconds with full working. The offline feature saved me during load-shedding."</blockquote>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:var(--dark3);border:1px solid rgba(255,255,255,.1)">JM</div>
+            <div>
+              <div class="testi-name">Joshua Mugisha</div>
+              <div class="testi-role">S6 A-Level · Wakiso</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card" data-reveal data-reveal-delay="3">
+          <div class="stars">★★★★★</div>
+          <blockquote class="testi-quote">"As a teacher, uploading notes and having Aluga teach my exact methods to students is incredible. The class discussion zone means students help each other — and Aluga catches any mistakes."</blockquote>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:var(--am)">RK</div>
+            <div>
+              <div class="testi-name">Mr. Ronnie K.</div>
+              <div class="testi-role">Mathematics Teacher · Uganda</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ CTA BAND ══ -->
+  <section id="cta">
+    <div class="cta-pi-bg" aria-hidden="true">π</div>
+    <div class="cta-badge">🇺🇬 Made for Uganda · NCDC Certified Syllabus</div>
+    <h2 class="section-title">Ready to master mathematics?</h2>
+    <p class="section-sub">Download the app or open in your browser. 7 days completely free — no payment, no credit card.</p>
+    <div class="cta-buttons">
+      <a class="btn-hero-primary" href="#download">📱 Download Android App</a>
+      <a class="btn-hero-secondary" href="#pricing">🆓 Start Free Trial</a>
+      <a class="btn-hero-secondary" href="#" onclick="alert('Guest 48h preview — launching soon!');return false;">👁 Browse as Guest</a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════ FOOTER ══ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="fb-name">
+            <img src="assets/logo.svg" alt="π" width="28" height="28">
+            Pi-Mathematics CBC Academy
+          </div>
+          <p class="fb-desc">Uganda's premier O-Level &amp; A-Level mathematics platform. Built on the NCDC curriculum. Powered by Aluga 2.0 AI.</p>
+          <div class="footer-badges-row">
+            <span class="footer-badge">NCDC Aligned</span>
+            <span class="footer-badge">MTN MoMo</span>
+            <span class="footer-badge">Airtel Money</span>
+            <span class="footer-badge">Android</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Platform</div>
+          <a class="footer-link" href="#features">Features</a>
+          <a class="footer-link" href="#aluga">Aluga 2.0 AI</a>
+          <a class="footer-link" href="#syllabus">Syllabus Coverage</a>
+          <a class="footer-link" href="#download">Download App</a>
+          <a class="footer-link" href="#pricing">Pricing</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">For Students</div>
+          <a class="footer-link" href="#pricing">O-Level (S1–S4)</a>
+          <a class="footer-link" href="#pricing">A-Level (S5–S6)</a>
+          <a class="footer-link" href="#pricing">Principal Maths</a>
+          <a class="footer-link" href="#pricing">Applied Maths</a>
+          <a class="footer-link" href="#pricing">Subsidiary Maths</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Support</div>
+          <a class="footer-link" href="/cdn-cgi/l/email-protection#bdcec8cdcdd2cfc9fdcdd490d0dcc9d5d8d0dcc9d4dece93dcde93c8da"><span class="__cf_email__" data-cfemail="275452575748555367574e0a4a46534f424a46534e4454094644095240">[email&#160;protected]</span></a>
+          <a class="footer-link" href="#">WhatsApp Support</a>
+          <a class="footer-link" href="#">Teacher Portal</a>
+          <a class="footer-link" href="#">Content Guide</a>
+          <a class="footer-link" href="#">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Pi-Mathematics CBC Academy · Uganda · Built with 🇺🇬</p>
+        <div class="footer-badges-row">
+          <span class="footer-badge">NCDC Aligned</span>
+          <span class="footer-badge">UCE · UACE Ready</span>
+          <span class="footer-badge">Android · Web</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+  <!-- ═══════════════════

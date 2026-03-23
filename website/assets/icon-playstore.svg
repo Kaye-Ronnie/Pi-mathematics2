@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28">
+  <!-- Google Play triangle icon in white, suitable for dark green button -->
+  <path d="M3.18 23.76c.37.2.8.22 1.2.07L16.5 12 4.38.17C3.98.02 3.55.04 3.18.24 2.46.64 2 1.4 2 2.22v19.56c0 .82.46 1.58 1.18 1.98z" fill="white" opacity="0.9"/>
+  <path d="M20.34 10.12L17.9 8.73 15.18 12l2.72 3.27 2.44-1.39c.76-.43 1.23-1.21 1.23-2.05s-.47-1.62-1.23-2.05-.0 0 0 0z" fill="white" opacity="0.7"/>
+  <path d="M4.38.17L16.5 12 4.38 23.83c-.16-.05-.31-.12-.45-.2C3.19 23.24 2.73 22.5 2.73 21.7L2.7 2.3c0-.8.46-1.54 1.18-1.95.15-.09.32-.14.5-.18z" fill="white" opacity="0.5"/>
+</svg>

@@ -1,0 +1,38 @@
+{
+  "name": "Pi-Mathematics CBC Academy",
+  "short_name": "Pi-Maths",
+  "description": "Uganda's premier O-Level and A-Level mathematics learning platform. Powered by Aluga 2.0 AI.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0f0d",
+  "theme_color": "#0a5c3a",
+  "orientation": "portrait-primary",
+  "lang": "en-UG",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-32.svg",
+      "sizes": "32x32",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/icon-180.svg",
+      "sizes": "180x180",
+      "type": "image/svg+xml"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/og-image.svg",
+      "sizes": "1200x630",
+      "type": "image/svg+xml",
+      "label": "Pi-Mathematics CBC Academy homepage"
+    }
+  ]
+}

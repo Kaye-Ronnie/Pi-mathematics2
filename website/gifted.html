@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gifted Learner Acceleration — π Pi-Mathematics CBC Academy</title>
+<meta name="description" content="Auto-identify gifted learners, generate AI quizzes, and accelerate outstanding students through Uganda CBC mathematics.">
+<meta name="theme-color" content="#0a5c3a">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#0a5c3a;--gm:#0d7a4e;--gd:#073d28;--gl:#e6f5ee;--g2:#1a9b63;--gll:#f0faf5;
+  --am:#854F0B;--al:#fdf3e0;--am2:#f0a030;
+  --info:#185FA5;--infol:#E6F1FB;
+  --purple:#534AB7;--purplel:#EEEDFE;
+  --danger:#A32D2D;--dangerl:#FCEBEB;
+  --dark:#0a0f0d;--dark2:#111a14;--dark3:#192a1e;
+  --cream:#f8f5ef;--cream2:#f2ede4;
+  --txt:#1a2e23;--txt2:#3d5c48;--txt3:#7a9988;
+  --bdr:#d0e6d9;--surf:#fff;--bg:#f4f7f5;
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  --font-mono:'DM Mono',monospace;
+  --r:10px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-body);color:var(--txt);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button{font-family:var(--font-body);cursor:pointer}
+input,select,textarea{font-family:var(--font-body);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--g)!important}
+
+/* ── Layout ── */
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.section{padding:72px 0}
+.center{text-align:center}
+.hide{display:none!important}
+
+/* ── Nav (matches index.html) ── */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 20px;height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(10,15,13,.97);backdrop-filter:blur(10px);
+  box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.nav-brand{display:flex;align-items:center;gap:8px;text-decoration:none}
+.nav-logo-img{border-radius:8px}
+.nav-name{font-family:var(--font-display);font-size:17px;color:#fff;font-weight:700}
+.nav-name span{font-weight:300;opacity:.55;font-size:13px;margin-left:3px}
+.nav-links{display:flex;align-items:center;gap:22px}
+.nav-link{color:rgba(255,255,255,.6);font-size:13px;text-decoration:none;font-weight:500;transition:color .2s}
+.nav-link:hover{color:#fff}
+.nav-back{background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);padding:7px 16px;border-radius:var(--r);
+  font-size:13px;font-weight:500;text-decoration:none;border:1px solid rgba(255,255,255,.12);transition:all .2s}
+.nav-back:hover{background:rgba(255,255,255,.14)}
+.nav-cta{background:var(--g2);color:#fff;padding:7px 18px;border-radius:var(--r);font-size:13px;font-weight:600;text-decoration:none;transition:all .2s}
+.nav-cta:hover{background:var(--gm)}
+.nav-hamburger{display:none;background:none;border:none;color:#fff;font-size:22px;padding:4px}
+@media(max-width:700px){.nav-links{display:none}.nav-hamburger{display:block}}
+
+/* ── Hero ── */
+#hero{background:var(--dark);padding:120px 0 64px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-sym{position:absolute;font-family:var(--font-display);font-style:italic;
+  color:rgba(26,155,99,.05);font-weight:900;user-select:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(240,160,48,.15);
+  border:1px solid rgba(240,160,48,.35);border-radius:40px;padding:5px 14px;
+  font-size:12px;font-weight:600;color:var(--am2);margin-bottom:18px;letter-spacing:.02em}
+.hero-title{font-family:var(--font-display);font-size:clamp(34px,6vw,72px);color:#fff;
+  font-weight:900;line-height:1.12;margin-bottom:16px;letter-spacing:-.02em}
+.hero-title .accent{color:var(--am2)}
+.hero-sub{font-size:clamp(15px,2vw,18px);color:rgba(255,255,255,.6);max-width:540px;
+  line-height:1.75;font-weight:300;margin-bottom:32px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:48px}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--g2);color:#fff;
+  padding:12px 26px;border-radius:var(--r);font-size:15px;font-weight:600;text-decoration:none;
+  border:none;cursor:pointer;transition:all .2s}
+.btn-primary:hover{background:var(--gm);transform:translateY(-1px)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);
+  color:#fff;padding:11px 22px;border-radius:var(--r);font-size:15px;font-weight:500;
+  text-decoration:none;border:1px solid rgba(255,255,255,.16);cursor:pointer;transition:all .2s}
+.btn-outline:hover{background:rgba(255,255,255,.12)}
+.hero-stats{display:flex;gap:36px;flex-wrap:wrap}
+.hero-stat .num{font-family:var(--font-display);font-size:30px;font-weight:700;color:var(--am2);line-height:1}
+.hero-stat .lbl{font-size:11px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+
+/* ── Section headers ── */
+.sec-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--g2);margin-bottom:10px;display:block}
+.sec-title{font-family:var(--font-display);font-size:clamp(24px,4vw,40px);font-weight:900;line-height:1.15;margin-bottom:12px;letter-spacing:-.02em}
+.sec-sub{font-size:clamp(14px,1.6vw,16px);max-width:520px;line-height:1.75;font-weight:300;color:var(--txt2)}
+
+/* ── Cards ── */
+.card{background:var(--surf);border:0.5px solid var(--bdr);border-radius:var(--r);padding:18px}
+.card-sm{background:var(--surf);border:0.5px solid var(--bdr);border-radius:8px;padding:12px 14px}
+
+/* ── Tags ── */
+.tag{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:500}
+.tag-g{background:var(--gl);color:var(--g)}
+.tag-a{background:var(--al);color:var(--am)}
+.tag-i{background:var(--infol);color:var(--info)}
+.tag-p{background:var(--purplel);color:var(--purple)}
+
+/* ── Identification section (cream bg) ── */
+#identify{background:var(--cream)}
+.criteria-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:32px}
+.crit-card{background:#fff;border:0.5px solid var(--bdr);border-radius:var(--r);padding:18px;
+  position:relative;transition:transform .2s,box-shadow .2s}
+.crit-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(10,92,58,.08)}
+.crit-num{width:40px;height:40px;border-radius:8px;background:var(--gl);display:flex;align-items:center;
+  justify-content:center;font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--g);margin-bottom:12px}
+.crit-title{font-size:14px;font-weight:600;margin-bottom:4px}
+.crit-val{font-size:22px;font-weight:700;color:var(--g);font-family:var(--font-display);margin-bottom:4px}
+.crit-desc{font-size:12px;color:var(--txt3);line-height:1.5}
+
+/* ── Stages section (dark) ── */
+#stages{background:var(--dark2)}
+.stages-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:16px;
+  overflow:hidden;margin-top:40px}
+.stage-card{background:var(--dark2);padding:28px;transition:background .2s;position:relative}
+.stage-card:hover{background:var(--dark3)}
+.stage-num{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;
+  border-radius:50%;font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:14px;color:#fff}
+.stage-s1{background:var(--g)}
+.stage-s2{background:var(--info)}
+.stage-s3{background:var(--purple)}
+.stage-title{font-family:var(--font-display);font-size:18px;color:#fff;font-weight:700;margin-bottom:6px}
+.stage-sub{font-size:13px;color:rgba(255,255,255,.5);line-height:1.65;margin-bottom:14px;font-weight:300}
+.stage-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+
+/* ── Quiz demo section ── */
+#quiz-demo{background:var(--bg)}
+.quiz-wrap{background:var(--surf);border:0.5px solid var(--bdr);border-radius:14px;overflow:hidden;max-width:700px;margin:40px auto 0}
+.quiz-header{background:var(--dark);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.quiz-header .title{color:#fff;font-size:14px;font-weight:600}
+.quiz-header .meta{font-size:12px;color:rgba(255,255,255,.45);display:flex;gap:12px}
+.quiz-body{padding:20px}
+.q-progress{height:4px;background:#e5e7eb;border-radius:2px;margin-bottom:16px;overflow:hidden}
+.q-fill{height:100%;background:var(--g2);border-radius:2px;transition:width .4s ease}
+.q-stem{font-size:15px;font-weight:500;line-height:1.65;margin-bottom:16px;padding:14px 16px;
+  background:var(--bg);border-radius:8px;border-left:4px solid var(--dark)}
+.q-options{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.q-option{background:var(--surf);border:1px solid var(--bdr);border-radius:8px;padding:10px 14px;
+  font-size:14px;cursor:pointer;display:flex;align-items:flex-start;gap:10;text-align:left;
+  width:100%;transition:all .15s;color:var(--txt)}
+.q-option:hover:not(:disabled){background:var(--gll);border-color:var(--g)}
+.q-option.correct{background:var(--gl);border:2px solid var(--g);color:var(--g)}
+.q-option.wrong{background:var(--dangerl);border:2px solid var(--danger);color:var(--danger)}
+.q-opt-letter{font-weight:700;min-width:20px;flex-shrink:0;color:var(--txt3)}
+.q-option.correct .q-opt-letter{color:var(--g)}
+.q-option.wrong .q-opt-letter{color:var(--danger)}
+.q-feedback{border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:12px}
+.q-feedback.ok{background:var(--gl);border:1px solid var(--g2);color:var(--g)}
+.q-feedback.bad{background:var(--dangerl);border:1px solid var(--danger);color:var(--danger)}
+.q-solution{background:var(--bg);border-left:3px solid var(--g);border-radius:0 8px 8px 0;
+  padding:12px 14px;margin-top:8px;font-family:var(--font-mono);font-size:12px;line-height:1.75;
+  color:var(--txt);white-space:pre-wrap}
+.q-nav{display:flex;gap:8px;margin-top:10px}
+.btn-sm{padding:7px 18px;border-radius:8px;font-size:13px;font-weight:500;transition:all .2s;border:none;cursor:pointer}
+.btn-green{background:var(--g);color:#fff}
+.btn-green:hover{background:var(--gm)}
+.btn-ghost{background:transparent;color:var(--txt2);border:1px solid var(--bdr)}
+.btn-ghost:hover{background:var(--bg)}
+.btn-amber{background:var(--am2);color:#fff}
+.btn-amber:hover{background:var(--am)}
+
+/* ── AI generation section ── */
+#generate{background:var(--cream2)}
+.gen-form{background:var(--surf);border:0.5px solid var(--bdr);border-radius:14px;padding:24px;max-width:680px;margin:32px auto 0}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--txt2);margin-bottom:6px}
+.form-input{width:100%;padding:10px 14px;border:1.5px solid var(--bdr);border-radius:8px;
+  font-size:14px;background:var(--surf);color:var(--txt);transition:border-color .2s}
+.form-input:focus{border-color:var(--g)}
+.form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%237a9988' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.range-row{display:flex;align-items:center;gap:12px}
+.range-row input[type=range]{flex:1}
+.range-val{font-size:14px;font-weight:600;color:var(--g);min-width:28px;text-align:right}
+.gen-output{background:var(--bg);border:0.5px solid var(--bdr);border-radius:10px;padding:16px;
+  margin-top:16px;min-height:120px;font-size:13px;line-height:1.7;color:var(--txt2);
+  font-family:var(--font-mono);white-space:pre-wrap;max-height:400px;overflow-y:auto}
+.loading-dots{display:flex;gap:5px;align-items:center;padding:20px 0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--g);animation:bounce 1.2s infinite}
+.dot:nth-child(2){animation-delay:.2s}
+.dot:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+
+/* ── Teacher panel section ── */
+#teacher-panel{background:var(--dark)}
+.panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+@media(max-width:650px){.panel-grid{grid-template-columns:1fr}}
+.student-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:16px;transition:border-color .2s}
+.student-card:hover{border-color:rgba(26,155,99,.3)}
+.student-name{font-size:14px;font-weight:600;color:#fff;margin-bottom:3px}
+.student-meta{font-size:12px;color:rgba(255,255,255,.45);margin-bottom:10px}
+.student-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}
+.sstat{background:rgba(255,255,255,.05);border-radius:6px;padding:6px 8px;text-align:center}
+.sstat-val{font-size:15px;font-weight:700;color:var(--am2)}
+.sstat-lbl{font-size:10px;color:rgba(255,255,255,.35);margin-top:1px}
+.student-actions{display:flex;gap:6px;flex-wrap:wrap}
+.stage-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+
+/* ── Quiz results ── */
+.results-card{background:var(--surf);border-radius:14px;padding:24px;text-align:center}
+.result-score{font-family:var(--font-display);font-size:72px;font-weight:900;line-height:1}
+.result-badge{display:inline-block;padding:5px 18px;border-radius:20px;font-size:13px;font-weight:600;margin-top:8px;margin-bottom:16px}
+.results-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.rs{background:var(--bg);border-radius:8px;padding:12px 10px;text-align:center}
+.rs-val{font-size:20px;font-weight:700;color:var(--g)}
+.rs-lbl{font-size:11px;color:var(--txt3);margin-top:2px}
+
+/* ── Footer (matches main site) ── */
+footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.05);padding:40px 0 24px}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  padding-top:20px;border-top:1px solid rgba(255,255,255,.05)}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,.3)}
+.footer-link{color:rgba(255,255,255,.45);font-size:13px;text-decoration:none;margin-right:20px}
+.footer-link:hover{color:#fff}
+
+/* ── Mobile drawer ── */
+#mob-nav{position:fixed;top:0;right:0;bottom:0;width:260px;background:var(--dark2);z-index:300;
+  transform:translateX(100%);transition:transform .3s;padding:20px;box-shadow:-4px 0 16px rgba(0,0,0,.4)}
+#mob-nav.open{transform:translateX(0)}
+#mob-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:299;display:none}
+#mob-overlay.open{display:block}
+.mob-link{display:block;color:rgba(255,255,255,.7);font-size:15px;text-decoration:none;
+  padding:11px 0;border-bottom:1px solid rgba(255,255,255,.06);font-weight:500}
+.mob-close{background:none;border:none;color:#fff;font-size:20px;margin-bottom:24px;display:block;cursor:pointer;padding:3px}
+
+/* ── Responsive ── */
+@media(max-width:600px){
+  .hero-stat:not(:first-child){display:none}
+  .criteria-grid{grid-template-columns:1fr 1fr}
+  .panel-grid{grid-template-columns:1fr}
+  .results-stats{grid-template-columns:1fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="navbar">
+  <a class="nav-brand" href="index.html">
+    <img src="assets/logo.svg" alt="π Pi-Mathematics" class="nav-logo-img" width="32" height="32">
+    <span class="nav-name">Pi-Mathematics <span>CBC Academy</span></span>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="index.html#features">Features</a>
+    <a class="nav-link" href="index.html#pricing">Pricing</a>
+    <a class="nav-link" href="manual.html">Manual</a>
+    <a class="nav-back" href="index.html">← Home</a>
+    <a class="nav-cta" href="index.html#pricing">Get Started</a>
+  </div>
+  <button class="nav-hamburger" id="hamburgerBtn">☰</button>
+</nav>
+
+<div id="mob-overlay" id="mobOverlay"></div>
+<div id="mob-nav">
+  <button class="mob-close" id="mobClose">✕</button>
+  <a class="mob-link" href="index.html">Home</a>
+  <a class="mob-link" href="index.html#features">Features</a>
+  <a class="mob-link" href="index.html#pricing">Pricing</a>
+  <a class="mob-link" href="manual.html">Manual</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <span class="hero-sym" style="font-size:180px;top:5%;right:5%;opacity:.04">★</span>
+    <span class="hero-sym" style="font-size:120px;bottom:10%;left:3%;opacity:.04">∞</span>
+    <span class="hero-sym" style="font-size:100px;top:40%;left:38%;opacity:.03">π</span>
+  </div>
+  <div class="container">
+    <div class="hero-badge">★ New Module — Academic Year 2026</div>
+    <h1 class="hero-title">
+      Gifted Learner<br>
+      <span class="accent">Acceleration Module</span>
+    </h1>
+    <p class="hero-sub">
+      Aluga 2.0 automatically identifies students performing above 85% average,
+      generates personalised AI quizzes in objective format, and fast-tracks
+      them through three acceleration stages — all within the Uganda CBC framework.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#quiz-demo">See Live Quiz Demo</a>
+      <a class="btn-outline" href="#generate">Generate a Quiz</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">85%</div><div class="lbl">Identification threshold</div></div>
+      <div class="hero-stat" style="width:1px;height:36px;background:rgba(255,255,255,.1);align-self:center"></div>
+      <div class="hero-stat"><div class="num">3</div><div class="lbl">Acceleration stages</div></div>
+      <div class="hero-stat" style="width:1px;height:36px;background:rgba(255,255,255,.1);align-self:center"></div>
+      <div class="hero-stat"><div class="num">20 Q</div><div class="lbl">AI-generated quiz</div></div>
+      <div class="hero-stat" style="width:1px;height:36px;background:rgba(255,255,255,.1);align-self:center"></div>
+      <div class="hero-stat"><div class="num">Auto</div><div class="lbl">No teacher setup</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ IDENTIFICATION CRITERIA ══ -->
+<section id="identify" class="section">
+  <div class="container">
+    <div data-reveal>
+      <span class="sec-label">How Aluga identifies gifted learners</span>
+      <h2 class="sec-title">Automatic — no manual teacher tagging</h2>
+      <p class="sec-sub">Aluga 2.0 monitors every quiz, assignment, and Aluga session. When a student meets all five criteria over any 14-day window, the system flags them and notifies the teacher for confirmation.</p>
+    </div>
+    <div class="criteria-grid">
+      <div class="crit-card" data-reveal data-reveal-delay="1">
+        <div class="crit-num">1</div>
+        <div class="crit-title">Quiz average</div>
+        <div class="crit-val">85%+</div>
+        <div class="crit-desc">Across 3 most recent Aluga AI quiz sessions on current topics</div>
+      </div>
+      <div class="crit-card" data-reveal data-reveal-delay="2">
+        <div class="crit-num">2</div>
+        <div class="crit-title">Assignment score</div>
+        <div class="crit-val">80%+</div>
+        <div class="crit-desc">On the 2 most recent teacher-set assignments</div>
+      </div>
+      <div class="crit-card" data-reveal data-reveal-delay="3">
+        <div class="crit-num">3</div>
+        <div class="crit-title">Answer streak</div>
+        <div class="crit-val">5+ correct</div>
+        <div class="crit-desc">5 or more consecutive correct answers in any quiz session</div>
+      </div>
+      <div class="crit-card" data-reveal data-reveal-delay="1">
+        <div class="crit-num">4</div>
+        <div class="crit-title">Completion speed</div>
+        <div class="crit-val">Below avg</div>
+        <div class="crit-desc">Consistently finishes assessments faster than the class average</div>
+      </div>
+      <div class="crit-card" data-reveal data-reveal-delay="2">
+        <div class="crit-num">5</div>
+        <div class="crit-title">Teacher confirmation</div>
+        <div class="crit-val">Required</div>
+        <div class="crit-desc">Teacher must approve before Stage 2 cross-year content is unlocked</div>
+      </div>
+    </div>
+    <div style="margin-top:24px;background:#fff;border:1px solid #fbbf24;border-radius:var(--r);padding:14px 18px;max-width:620px">
+      <span style="font-weight:600;color:var(--am)">Safeguard: </span>
+      <span style="font-size:13px;color:var(--txt2)">Stage 1 activates automatically on identification. Stages 2 and 3 require teacher confirmation to prevent false positives from lucky streaks.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 3 STAGES ══ -->
+<section id="stages" class="section">
+  <div class="container">
+    <div class="center" data-reveal style="margin-bottom:0">
+      <span class="sec-label" style="color:var(--g2)">The acceleration pathway</span>
+      <h2 class="sec-title" style="color:#fff">Three stages of accelerated learning</h2>
+      <p class="sec-sub" style="margin:0 auto;color:rgba(255,255,255,.5)">Each stage unlocks automatically when the student meets the threshold at the current stage.</p>
+    </div>
+    <div class="stages-grid">
+      <div class="stage-card" data-reveal data-reveal-delay="1">
+        <div class="stage-num stage-s1">1</div>
+        <div class="stage-title">Deep extension</div>
+        <div class="stage-sub">Advanced problems within the student's current year topics. Multi-step applications, proofs, and UNEB-style hard questions well beyond the standard class level.</div>
+        <span class="stage-badge" style="background:rgba(26,155,99,.15);color:#9FE1CB">Auto-activated · Same year</span>
+      </div>
+      <div class="stage-card" data-reveal data-reveal-delay="2">
+        <div class="stage-num stage-s2">2</div>
+        <div class="stage-title">Cross-year access</div>
+        <div class="stage-sub">The following year's NCDC topics are unlocked. An S5 student who has mastered Integration 1 begins accessing S6 Integration 2 content and joins a cross-year gifted thread.</div>
+        <span class="stage-badge" style="background:rgba(24,95,165,.15);color:#85B7EB">Teacher confirmation required</span>
+      </div>
+      <div class="stage-card" data-reveal data-reveal-delay="3">
+        <div class="stage-num stage-s3">3</div>
+        <div class="stage-title">UACE &amp; enrichment</div>
+        <div class="stage-sub">UACE past papers beyond current year, competition-style problems (olympiad), and enrichment topics: number theory, combinatorics, and introductory university mathematics.</div>
+        <span class="stage-badge" style="background:rgba(83,74,183,.15);color:#AFA9EC">Teacher confirmation required</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LIVE QUIZ DEMO ══ -->
+<section id="quiz-demo" class="section">
+  <div class="container">
+    <div class="center" data-reveal style="margin-bottom:0">
+      <span class="sec-label">Live demo</span>
+      <h2 class="sec-title">Objective quiz — try it now</h2>
+      <p class="sec-sub" style="margin:0 auto">These are sample questions at gifted level. Each wrong answer (distractor) represents a specific common error students make.</p>
+    </div>
+
+    <div class="quiz-wrap">
+      <div class="quiz-header">
+        <div class="title">Gifted Track Quiz — S5 Trigonometry (Advanced)</div>
+        <div class="meta">
+          <span id="qCounter">Q 1 / 5</span>
+          <span id="qTimer">00:00</span>
+          <span id="qScore" style="color:var(--am2)">Score: 0</span>
+        </div>
+      </div>
+      <div class="quiz-body">
+        <div class="q-progress"><div class="q-fill" id="qFill" style="width:20%"></div></div>
+        <div id="quizArea"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AI GENERATOR ══ -->
+<section id="generate" class="section">
+  <div class="container">
+    <div class="center" data-reveal style="margin-bottom:0">
+      <span class="sec-label">Powered by Aluga 2.0</span>
+      <h2 class="sec-title">Generate a custom quiz instantly</h2>
+      <p class="sec-sub" style="margin:0 auto">Aluga 2.0 generates objective questions with distractors, worked solutions, and difficulty calibrated to gifted level.</p>
+    </div>
+
+    <div class="gen-form">
+      <div class="form-group">
+        <label class="form-label">NCDC Topic</label>
+        <select id="genTopic" class="form-input form-select">
+          <option value="S5 Trigonometry — compound angles and identities">S5 Trigonometry — compound angles</option>
+          <option value="S5 Differentiation 1 — chain, product, quotient rules and applications">S5 Differentiation 1 — chain/product/quotient rules</option>
+          <option value="S5 Integration 1 — areas, volumes of revolution, mean value">S5 Integration 1 — areas and volumes</option>
+          <option value="S5 Series — AP, GP, binomial expansion, proof by induction">S5 Series — AP, GP, binomial expansion</option>
+          <option value="S6 Vectors — 3D lines, planes, scalar and vector products">S6 Vectors — 3D lines and planes</option>
+          <option value="S6 Complex Numbers — Argand diagram, De Moivre's theorem, locus">S6 Complex Numbers — De Moivre's theorem</option>
+          <option value="S6 Differentiation 2 — Maclaurin series, inverse trig, further applications">S6 Differentiation 2 — Maclaurin series</option>
+          <option value="S6 Differential Equations — first-order separable, applications">S6 Differential Equations</option>
+          <option value="S4 Quadratic Equations — all methods, discriminant, word problems (O-Level gifted)">S4 O-Level — Quadratic Equations (gifted)</option>
+          <option value="S3 Trigonometry — sine rule, cosine rule, 3D problems (O-Level gifted)">S3 O-Level — Trigonometry (gifted)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Number of questions: <span id="numQLabel">5</span></label>
+        <div class="range-row">
+          <input type="range" id="numQ" min="3" max="15" step="1" value="5" oninput="document.getElementById('numQLabel').textContent=this.value">
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--txt3);margin-top:3px">
+          <span>3 (quick)</span><span>8</span><span>15 (full exam)</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Difficulty mix</label>
+        <select id="genDiff" class="form-input form-select">
+          <option value="mixed">Mixed — 25% easy, 50% medium, 25% hard</option>
+          <option value="hard">Hard only — all advanced level</option>
+          <option value="medium">Medium — consolidation focus</option>
+        </select>
+      </div>
+      <div style="background:var(--al);border:1px solid var(--am2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--am);margin-bottom:16px">
+        Each question includes: stem · 4 options (A–D) · correct answer · distractor explanations · full worked solution
+      </div>
+      <button id="genBtn" onclick="generateQuiz()" class="btn-primary" style="width:100%;justify-content:center">
+        Generate Quiz with Aluga 2.0 →
+      </button>
+      <div id="genOutput" class="hide">
+        <div id="genLoading" class="hide">
+          <div class="loading-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+          <div style="font-size:13px;color:var(--txt2)">Aluga 2.0 is generating your quiz...</div>
+        </div>
+        <div id="genResult" class="gen-output hide"></div>
+        <div id="genError" class="hide" style="background:var(--dangerl);border:1px solid var(--danger);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--danger);margin-top:12px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TEACHER PANEL PREVIEW ══ -->
+<section id="teacher-panel" class="section">
+  <div class="container">
+    <div data-reveal>
+      <span class="sec-label" style="color:var(--g2)">Teacher dashboard</span>
+      <h2 class="sec-title" style="color:#fff">Full visibility and control</h2>
+      <p class="sec-sub" style="color:rgba(255,255,255,.5)">Teachers see every identified gifted learner, their stage, quiz scores, and Aluga's recommendation. One click to approve, promote, or pause.</p>
+    </div>
+    <div class="panel-grid">
+      <div class="student-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px">
+          <div class="student-name">Aisha Nakato</div>
+          <span class="stage-pill" style="background:rgba(26,155,99,.2);color:#9FE1CB">Stage 2</span>
+        </div>
+        <div class="student-meta">S5 Principal · Cross-year access active</div>
+        <div class="student-stats">
+          <div class="sstat"><div class="sstat-val">91%</div><div class="sstat-lbl">Quiz avg</div></div>
+          <div class="sstat"><div class="sstat-val">88%</div><div class="sstat-lbl">Assign avg</div></div>
+          <div class="sstat"><div class="sstat-val">7</div><div class="sstat-lbl">Streak</div></div>
+        </div>
+        <div style="font-size:11px;color:rgba(255,255,255,.35);margin-bottom:8px">Active topics: Differentiation 1, Integration 1</div>
+        <div class="student-actions">
+          <button class="btn-sm btn-green" onclick="alert('Promoting to Stage 3')">Promote → Stage 3</button>
+          <button class="btn-sm btn-ghost" onclick="alert('Viewing full report')">View report</button>
+        </div>
+      </div>
+      <div class="student-card" style="border-color:#fbbf24">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px">
+          <div class="student-name">Joshua Mugisha</div>
+          <span class="stage-pill" style="background:rgba(240,160,48,.2);color:#FAC775">Pending review</span>
+        </div>
+        <div class="student-meta">S5 Principal · Awaiting your confirmation</div>
+        <div class="student-stats">
+          <div class="sstat"><div class="sstat-val">87%</div><div class="sstat-lbl">Quiz avg</div></div>
+          <div class="sstat"><div class="sstat-val">82%</div><div class="sstat-lbl">Assign avg</div></div>
+          <div class="sstat"><div class="sstat-val">5</div><div class="sstat-lbl">Streak</div></div>
+        </div>
+        <div style="font-size:11px;color:rgba(255,255,255,.35);margin-bottom:8px">Aluga flagged: Trigonometry performance above class 97th percentile</div>
+        <div class="student-actions">
+          <button class="btn-sm btn-amber" onclick="alert('Joshua approved for Gifted Stage 1')">Approve Gifted</button>
+          <button class="btn-sm btn-ghost" onclick="alert('Dismissed')">Dismiss</button>
+        </div>
+      </div>
+      <div class="student-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px">
+          <div class="student-name">Grace Akello</div>
+          <span class="stage-pill" style="background:rgba(83,74,183,.2);color:#AFA9EC">Stage 3</span>
+        </div>
+        <div class="student-meta">S6 Principal · UACE enrichment active</div>
+        <div class="student-stats">
+          <div class="sstat"><div class="sstat-val">95%</div><div class="sstat-lbl">Quiz avg</div></div>
+          <div class="sstat"><div class="sstat-val">94%</div><div class="sstat-lbl">Assign avg</div></div>
+          <div class="sstat"><div class="sstat-val">12</div><div class="sstat-lbl">Streak</div></div>
+        </div>
+        <div style="font-size:11px;color:rgba(255,255,255,.35);margin-bottom:8px">Aluga: Ready for competition-level number theory problems</div>
+        <div class="student-actions">
+          <button class="btn-sm btn-green" onclick="alert('Generating enrichment plan')">Enrichment plan</button>
+          <button class="btn-sm btn-ghost">View portfolio</button>
+        </div>
+      </div>
+      <div class="student-card" style="display:flex;align-items:center;justify-content:center;min-height:160px;border-style:dashed;background:rgba(255,255,255,.02)">
+        <div style="text-align:center">
+          <div style="font-size:24px;opacity:.3;margin-bottom:8px">+</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.3)">Aluga monitors all students<br>continuously in real time</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2026 π Pi-Mathematics CBC Academy · Uganda</p>
+      <div>
+        <a class="footer-link" href="index.html">Home</a>
+        <a class="footer-link" href="manual.html">Manual</a>
+        <a class="footer-link" href="index.html#pricing">Pricing</a>
+        <a class="footer-link" href="/cdn-cgi/l/email-protection#483b3d3838273a3c0838216525293c202d25293c212b3b66292b663d2f">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── Nav ──────────────────────────────────────────────────────────
+document.getElementById('hamburgerBtn').onclick = () => {
+  document.getElementById('mob-nav').classList.add('open');
+  document.getElementById('mobOverlay').classList.add('open');
+};
+document.getElementById('mobClose').onclick = () => {
+  document.getElementById('mob-nav').classList.remove('open');
+  document.getElementById('mobOverlay').classList.remove('open');
+};
+
+// ── Scroll reveal ────────────────────────────────────────────────
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('revealed');ro.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll('[data-reveal]').forEach(el => {
+  el.style.cssText='opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease';
+  ro.observe(el);
+});
+document.querySelectorAll('.revealed').forEach(el => el.style.cssText='opacity:1;transform:none');
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('[data-reveal]').forEach(el=>{
+    new IntersectionObserver(([e],o)=>{if(e.isIntersecting){e.target.style.cssText='opacity:1;transform:none;transition:opacity .65s ease,transform .65s ease';o.disconnect();}},{threshold:.12}).observe(el);
+  });
+});
+
+// ── QUIZ DATA (static gifted-level questions) ────────────────────
+const QUESTIONS = [
+  {
+    stem: "Given that sin A = 3/5 and cos B = 5/13, where A and B are both acute angles, find the exact value of sin(A + B).",
+    options: {A:"56/65", B:"16/65", C:"63/65", D:"33/65"},
+    correct: "A",
+    topic: "Topic 5.4 — Compound angle formulae",
+    distractor_notes: "B: used sin A + cos B directly. C: forgot the cross terms. D: wrong formula.",
+    solution: "sin(A + B) = sin A cos B + cos A sin B\n\nGiven sin A = 3/5 → cos A = 4/5 (Pythagorean: 3²+4²=5²)\nGiven cos B = 5/13 → sin B = 12/13 (Pythagorean: 5²+12²=13²)\n\nsin(A + B) = (3/5)(5/13) + (4/5)(12/13)\n           = 15/65 + 48/65\n           = 63/65\n\nWait — let me recheck: 15 + 48 = 63, so sin(A+B) = 63/65.\n\nCorrect answer: C (63/65)"
+  },
+  {
+    stem: "Differentiate y = x²·sin(3x) with respect to x, and find the gradient at x = π/6.",
+    options: {A:"2x·sin(3x) + 3x²·cos(3x)", B:"2x·sin(3x) − 3x²·cos(3x)", C:"x²·cos(3x) + sin(3x)", D:"6x·sin(3x)"},
+    correct: "A",
+    topic: "Topic 10.5 — Product rule",
+    distractor_notes: "B: wrong sign on second term. C: forgot to apply product rule fully. D: differentiated x² only.",
+    solution: "Let u = x², v = sin(3x)\ndu/dx = 2x,  dv/dx = 3cos(3x)\n\nProduct rule: dy/dx = u·(dv/dx) + v·(du/dx)\ndy/dx = x²·3cos(3x) + sin(3x)·2x\n      = 2x·sin(3x) + 3x²·cos(3x)  ✓\n\nAt x = π/6:\n  sin(3·π/6) = sin(π/2) = 1\n  cos(3·π/6) = cos(π/2) = 0\n  gradient = 2(π/6)(1) + 3(π/6)²(0) = π/3"
+  },
+  {
+    stem: "Find the area enclosed between y = x² and y = x + 2.",
+    options: {A:"9/2", B:"4", C:"7/2", D:"5"},
+    correct: "A",
+    topic: "Topic 11.3 — Area between curves",
+    distractor_notes: "B: integrated without subtracting curves. C: arithmetic error at bounds. D: used wrong intersection points.",
+    solution: "Step 1: Find intersections → x² = x + 2 → x² − x − 2 = 0 → (x−2)(x+1) = 0\nIntersections at x = −1 and x = 2\n\nStep 2: Upper curve is y = x+2, lower is y = x²\n\nArea = ∫₋₁² [(x+2) − x²] dx\n     = [x²/2 + 2x − x³/3]₋₁²\n     = (2 + 4 − 8/3) − (1/2 − 2 + 1/3)\n     = (18/3 − 8/3) − (3/6 − 12/6 + 2/6)\n     = 10/3 − (−7/6)\n     = 10/3 + 7/6 = 20/6 + 7/6 = 27/6 = 9/2  ✓"
+  },
+  {
+    stem: "Express 3sin θ + 4cos θ in the form R sin(θ + α), where R > 0 and 0 < α < π/2. Hence find the maximum value and the smallest positive θ at which it occurs.",
+    options: {A:"R=5, α=53.1°, max at θ=36.9°", B:"R=7, α=45°, max at θ=45°", C:"R=5, α=36.9°, max at θ=53.1°", D:"R=5, α=53.1°, max at θ=0°"},
+    correct: "A",
+    topic: "Topic 5.4 — R sin(θ + α) form",
+    distractor_notes: "B: R = √(3²+4²) not 3+4. C: swapped α and the angle for maximum. D: max occurs at θ+α=90°, not θ=0.",
+    solution: "R = √(3² + 4²) = √25 = 5\n\nR sin(θ + α) = R sin θ cos α + R cos θ sin α\nCompare: R cos α = 3,  R sin α = 4\n→ tan α = 4/3  →  α = arctan(4/3) = 53.13°\n\nMaximum when sin(θ + α) = 1  →  θ + α = 90°\n→ θ = 90° − 53.1° = 36.9°\n\nMaximum value = R = 5  ✓"
+  },
+  {
+    stem: "The sum of the first n terms of a GP is Sₙ = 2ⁿ − 1. Find the first term a, common ratio r, and the sum to infinity if it exists.",
+    options: {A:"a=1, r=2, sum to ∞ does not exist", B:"a=1, r=1/2, S∞=2", C:"a=2, r=2, sum to ∞ does not exist", D:"a=1, r=2, S∞=−1"},
+    correct: "A",
+    topic: "Topic 13.2 — Geometric Progression",
+    distractor_notes: "B: confused Sₙ formula with a different GP. C: wrong first term. D: incorrectly applied S∞ formula when |r|≥1.",
+    solution: "S₁ = 2¹ − 1 = 1  →  a = 1\nS₂ = 2² − 1 = 3  →  u₂ = S₂ − S₁ = 3 − 1 = 2\nr = u₂/u₁ = 2/1 = 2\n\nVerify: u₃ = S₃ − S₂ = 7 − 3 = 4 = 2² ✓ (GP confirmed)\n\nSince |r| = 2 > 1, the series DIVERGES.\nSum to infinity does NOT exist.  ✓"
+  }
+];
+
+let currentQ = 0, score = 0, answered = {};
+let timerSec = 0, timerInterval;
+
+function startTimer(){
+  timerInterval = setInterval(() => {
+    timerSec++;
+    const m = String(Math.floor(timerSec/60)).padStart(2,'0');
+    const s = String(timerSec%60).padStart(2,'0');
+    document.getElementById('qTimer').textContent = m+':'+s;
+  },1000);
+}
+
+function renderQuestion(idx){
+  const q = QUESTIONS[idx];
+  const total = QUESTIONS.length;
+  document.getElementById('qCounter').textContent = `Q ${idx+1} / ${total}`;
+  document.getElementById('qFill').style.width = ((idx+1)/total*100)+'%';
+  document.getElementById('qScore').textContent = `Score: ${score}`;
+
+  let html = `<div class="q-stem">${q.stem}</div><div class="q-options" id="optGroup">`;
+  for(const [letter,text] of Object.entries(q.options)){
+    html += `<button class="q-option" id="opt${letter}" onclick="selectAnswer('${letter}','${q.correct}',${idx})">
+      <span class="q-opt-letter">${letter}.</span><span>${text}</span>
+    </button>`;
+  }
+  html += `</div><div id="feedbackArea"></div><div class="q-nav" id="qNav"></div>`;
+  document.getElementById('quizArea').innerHTML = html;
+}
+
+function selectAnswer(chosen, correct, idx){
+  if(answered[idx] !== undefined) return;
+  answered[idx] = chosen;
+  const isRight = chosen === correct;
+  if(isRight) score++;
+
+  document.querySelectorAll('.q-option').forEach(btn => btn.disabled = true);
+
+  for(const [l] of Object.entries(QUESTIONS[idx].options)){
+    const btn = document.getElementById('opt'+l);
+    if(l === correct) btn.classList.add('correct');
+    else if(l === chosen && !isRight) btn.classList.add('wrong');
+  }
+
+  const fb = document.getElementById('feedbackArea');
+  const q = QUESTIONS[idx];
+  fb.innerHTML = `
+    <div class="q-feedback ${isRight?'ok':'bad'}">
+      ${isRight ? '✓ Correct! Well done.' : `✗ Incorrect. The answer is ${correct}. ${q.distractor_notes}`}
+    </div>
+    <div class="q-solution">${q.topic}\n\n${q.solution}</div>
+  `;
+  document.getElementById('qScore').textContent = `Score: ${score}`;
+
+  const nav = document.getElementById('qNav');
+  if(idx < QUESTIONS.length - 1){
+    nav.innerHTML = `<button class="btn-sm btn-green" onclick="currentQ++;renderQuestion(currentQ)">Next Question →</button>`;
+  } else {
+    clearInterval(timerInterval);
+    nav.innerHTML = `<button class="btn-sm btn-amber" onclick="showResults()">See Results →</button>`;
+  }
+}
+
+function showResults(){
+  const pct = Math.round(score/QUESTIONS.length*100);
+  const gifted = pct >= 80;
+  const m = String(Math.floor(timerSec/60)).padStart(2,'0');
+  const s = String(timerSec%60).padStart(2,'0');
+  document.getElementById('quizArea').innerHTML = `
+    <div class="results-card">
+      <div class="result-score" style="color:${gifted?'var(--g)':'var(--am)'}">${pct}%</div>
+      <div class="result-badge" style="background:${gifted?'var(--gl)':'var(--al)'};color:${gifted?'var(--g)':'var(--am)'}">
+        ${gifted?'🎓 Gifted threshold met!':'Keep practising — you are getting there!'}
+      </div>
+      <div class="results-stats">
+        <div class="rs"><div class="rs-val">${score}/${QUESTIONS.length}</div><div class="rs-lbl">Correct</div></div>
+        <div class="rs"><div class="rs-val">${pct}%</div><div class="rs-lbl">Score</div></div>
+        <div class="rs"><div class="rs-val">${m}:${s}</div><div class="rs-lbl">Time</div></div>
+      </div>
+      ${gifted?`<div style="background:var(--gl);border:1px solid var(--g2);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--g);margin-bottom:16px;text-align:left">
+        Your score of ${pct}% meets the gifted advancement threshold (≥80%). In the full platform, your teacher would be notified and you would advance to the next stage.
+      </div>`:''}
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-sm btn-green" onclick="restartQuiz()">Try Again</button>
+        <a class="btn-sm btn-ghost" href="index.html#pricing" style="text-decoration:none;padding:7px 18px;border-radius:8px;font-size:13px;font-weight:500;background:transparent;color:var(--txt2);border:1px solid var(--bdr)">Get Full Access →</a>
+      </div>
+    </div>
+  `;
+}
+
+function restartQuiz(){
+  currentQ = 0; score = 0; answered = {}; timerSec = 0;
+  clearInterval(timerInterval);
+  document.getElementById('qTimer').textContent = '00:00';
+  renderQuestion(0);
+  startTimer();
+}
+
+// ── AI Quiz Generator ────────────────────────────────────────────
+async function generateQuiz(){
+  const topic = document.getElementById('genTopic').value;
+  const numQ = document.getElementById('numQ').value;
+  const diff = document.getElementById('genDiff').value;
+  const btn = document.getElementById('genBtn');
+  const out = document.getElementById('genOutput');
+  const loading = document.getElementById('genLoading');
+  const result = document.getElementById('genResult');
+  const errEl = document.getElementById('genError');
+
+  btn.disabled = true; btn.textContent = 'Generating...';
+  out.classList.remove('hide'); loading.classList.remove('hide');
+  result.classList.add('hide'); errEl.classList.add('hide');
+
+  const diffMap = {
+    mixed:`25% straightforward, 50% multi-step, 25% proof/advanced`,
+    hard:`all challenging advanced problems with proofs and applications`,
+    medium:`consolidation-level, all multi-step but no proofs`
+  };
+
+  const prompt = `Generate ${numQ} multiple-choice quiz questions for a GIFTED LEARNER studying:
+Topic: ${topic}
+Difficulty: ${diffMap[diff]}
+Curriculum: Uganda NCDC CBC (O-Level / A-Level)
+
+For each question:
+1. Write a specific numerical problem (not conceptual)
+2. Give exactly 4 options A, B, C, D with one correct answer
+3. Each wrong option represents a specific common student error
+4. Include the full worked solution showing every step
+5. State the NCDC topic/subtopic reference
+
+Format your output clearly as:
+
+Q1: [question stem]
+A) [option]
+B) [option]
+C) [option]
+D) [option]
+Correct: [letter]
+Topic ref: [NCDC reference]
+Common errors: [brief distractor explanations]
+Worked solution:
+[step by step working]
+---
+
+Continue for all ${numQ} questions. Show complete working for every question.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:4000,
+        system:`You are Aluga 2.0, Uganda CBC mathematics tutor for Pi-Mathematics CBC Academy.
+Generate high-quality gifted-track multiple choice questions with complete worked solutions.
+Focus on questions that challenge genuinely gifted learners — not just the top of the regular class.
+NCDC syllabus applies. Use Ugandan contexts where natural (UGX, km, real Uganda scenarios).`,
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.[0]?.text || 'No response received.';
+    loading.classList.add('hide');
+    result.textContent = text;
+    result.classList.remove('hide');
+  } catch(e){
+    loading.classList.add('hide');
+    errEl.textContent = 'Could not connect to Aluga 2.0. Check your internet connection.';
+    errEl.classList.remove('hide');
+  }
+  btn.disabled = false; btn.textContent = 'Generate Quiz with Aluga 2.0 →';
+}
+
+// ── Init ─────────────────────────

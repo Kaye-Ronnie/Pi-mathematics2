@@ -1,0 +1,51 @@
+pi-mathematics-backend/
+├── app/
+│   ├── main.py                  ← FastAPI entry point
+│   ├── config.py                ← Environment variables
+│   ├── database.py              ← Supabase client
+│   │
+│   ├── auth/
+│   │   ├── router.py            ← /auth/signup, /auth/login, /auth/refresh
+│   │   ├── service.py           ← Password hashing, JWT tokens
+│   │   └── schemas.py           ← Pydantic models for auth
+│   │
+│   ├── users/
+│   │   ├── router.py            ← /users/me, /users/update, /users/promote
+│   │   ├── service.py           ← User CRUD
+│   │   └── schemas.py
+│   │
+│   ├── content/
+│   │   ├── router.py            ← /content/upload, /content/list, /content/topic
+│   │   ├── service.py           ← Upload to Supabase Storage
+│   │   └── schemas.py
+│   │
+│   ├── aluga/
+│   │   ├── router.py            ← /aluga/chat, /aluga/chat-with-image
+│   │   ├── service.py           ← Claude API + RAG retrieval
+│   │   ├── rag.py               ← Vector search + embed
+│   │   └── training.py          ← Approve Q&A → embed → store
+│   │
+│   ├── discussions/
+│   │   ├── router.py            ← /discussions/post, /discussions/reply
+│   │   ├── service.py
+│   │   └── schemas.py
+│   │
+│   ├── payments/
+│   │   ├── router.py            ← /payments/initiate, /payments/callback
+│   │   ├── mtn.py               ← MTN Mobile Money API
+│   │   └── airtel.py            ← Airtel Money API
+│   │
+│   └── middleware/
+│       ├── auth_guard.py        ← JWT verification on every route
+│       ├── guest_guard.py       ← 48h guest session enforcement
+│       └── rate_limit.py        ← Prevent API abuse
+│
+├── supabase/
+│   ├── schema.sql               ← All database tables
+│   ├── rls.sql                  ← Row Level Security policies
+│   └── vector.sql               ← pgvector setup for Aluga RAG
+│
+├── .env.example                 ← All required environment variables
+├── requirements.txt             ← Python dependencies
+├── Dockerfile                   ← Container for deployment
+└── README_BACKEND.md
